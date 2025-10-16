@@ -1,6 +1,6 @@
 //! Generated file, do not edit by hand, see `xtask/codegen`
 
-use crate::{GritSyntaxToken as SyntaxToken, generated::nodes::*};
+use crate::{generated::nodes::*, GritSyntaxToken as SyntaxToken};
 use biome_rowan::AstNode;
 use std::iter::once;
 impl GritAddOperation {

@@ -3,16 +3,16 @@
 #![allow(dead_code)]
 #![allow(unused)]
 use crate::{
+    macros::map_syntax_node,
     TailwindLanguage as Language, TailwindSyntaxElement as SyntaxElement,
     TailwindSyntaxElementChildren as SyntaxElementChildren,
     TailwindSyntaxKind::{self as SyntaxKind, *},
     TailwindSyntaxList as SyntaxList, TailwindSyntaxNode as SyntaxNode,
     TailwindSyntaxToken as SyntaxToken,
-    macros::map_syntax_node,
 };
 use biome_rowan::{
-    AstNode, AstNodeList, AstNodeListIterator, AstNodeSlotMap, AstSeparatedList,
-    AstSeparatedListNodesIterator, RawSyntaxKind, SyntaxKindSet, SyntaxResult, support,
+    support, AstNode, AstNodeList, AstNodeListIterator, AstNodeSlotMap, AstSeparatedList,
+    AstSeparatedListNodesIterator, RawSyntaxKind, SyntaxKindSet, SyntaxResult,
 };
 use serde::ser::SerializeSeq;
 use serde::{Serialize, Serializer};

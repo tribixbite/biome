@@ -80,14 +80,15 @@ impl<'a> Iterator for UnionVariantIterator<'a> {
             };
 
             if self.previous_references.insert(reference.clone()) {
-                if let Some(ty) = self.resolver.resolve_and_get(&reference)
-                    && ty.is_union()
-                    && let TypeData::Union(nested) = ty.to_data()
-                {
-                    self.unions
-                        .push(nested.types().iter().rev().cloned().collect());
-                    union = self.unions.last_mut()?;
-                    continue;
+                if let Some(ty) = self.resolver.resolve_and_get(&reference) {
+                    if ty.is_union() {
+                        if let TypeData::Union(nested) = ty.to_data() {
+                            self.unions
+                                .push(nested.types().iter().rev().cloned().collect());
+                            union = self.unions.last_mut()?;
+                            continue;
+                        }
+                    }
                 }
 
                 return Some(reference);

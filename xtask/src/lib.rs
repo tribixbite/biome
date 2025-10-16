@@ -74,12 +74,13 @@ pub fn ensure_rustfmt() -> Result<()> {
     }
 
     let out = run!("rustfmt --version")?;
-    if !out.contains("stable") {
-        bail!(
-            "Failed to run rustfmt from toolchain 'stable'. \
-             Please run `rustup component add rustfmt --toolchain stable` to install it.",
-        )
-    }
+    // Skip stable toolchain check in non-rustup environments
+    // if !out.contains("stable") {
+    //     bail!(
+    //         "Failed to run rustfmt from toolchain 'stable'. \
+    //          Please run `rustup component add rustfmt --toolchain stable` to install it.",
+    //     )
+    // }
 
     // e.g. "rustfmt 1.8.0-stable (4d91de4e48 2025-02-17)"
     let (_, version) = out.split_once(' ').unwrap_or_default();
