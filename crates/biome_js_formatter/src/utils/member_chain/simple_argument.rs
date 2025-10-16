@@ -216,9 +216,10 @@ impl SimpleArgument {
         if let Self::Expression(AnyJsExpression::AnyJsLiteralExpression(
             AnyJsLiteralExpression::JsRegexLiteralExpression(regex),
         )) = self
-            && let Ok((pattern, _)) = regex.decompose()
         {
-            return pattern.text().width() <= 5;
+            if let Ok((pattern, _)) = regex.decompose() {
+                return pattern.text().width() <= 5;
+            }
         }
 
         false
