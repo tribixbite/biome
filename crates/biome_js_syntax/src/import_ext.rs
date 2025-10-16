@@ -165,10 +165,10 @@ impl AnyJsImportClause {
         match self {
             Self::JsImportCombinedClause(node) => {
                 let mut vec = Vec::from_iter(process_default_specifier(node.default_specifier()));
-                if let Some(specifiers) = node.specifier().ok()
-                    && let Some(specifiers) = specifiers.as_js_named_import_specifiers()
-                {
-                    vec.extend(process_named_specifiers(specifiers));
+                if let Some(specifiers) = node.specifier().ok() {
+                    if let Some(specifiers) = specifiers.as_js_named_import_specifiers() {
+                        vec.extend(process_named_specifiers(specifiers));
+                    }
                 }
                 vec
             }

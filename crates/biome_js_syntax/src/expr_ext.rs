@@ -794,11 +794,12 @@ impl JsTemplateExpression {
         // Guarding against skipped token trivia on elements that we remove.
         // Because that would result in the skipped token trivia being emitted before the template.
         for element in self.elements() {
-            if let AnyJsTemplateElement::JsTemplateChunkElement(element) = element
-                && let Some(leading_trivia) = element.syntax().first_leading_trivia()
-                && leading_trivia.has_skipped()
-            {
-                return false;
+            if let AnyJsTemplateElement::JsTemplateChunkElement(element) = element {
+                if let Some(leading_trivia) = element.syntax().first_leading_trivia() {
+                    if leading_trivia.has_skipped() {
+                        return false;
+                    }
+                }
             }
         }
 
@@ -1159,12 +1160,12 @@ impl AnyJsExpression {
             }
 
             // Check for concurrent.only pattern: test.concurrent.only
-            if first_token.text() == "only"
-                && second_token.text() == "concurrent"
-                && let Some(third_token) = members.next()
-                && matches!(third_token.text(), "test" | "it")
-            {
-                return Ok(true);
+            if first_token.text() == "only" && second_token.text() == "concurrent" {
+                if let Some(third_token) = members.next() {
+                    if matches!(third_token.text(), "test" | "it") {
+                        return Ok(true);
+                    }
+                }
             }
         }
 
@@ -1222,14 +1223,15 @@ impl AnyJsExpression {
             }
 
             // Check for "test.concurrent.only.each" pattern
-            if third_token.text() == "concurrent"
-                && let Some(fourth_token) = members.next()
-                && matches!(
-                    fourth_token.text(),
-                    "test" | "it" | "xtest" | "xit" | "ftest" | "fit"
-                )
-            {
-                return Ok(true);
+            if third_token.text() == "concurrent" {
+                if let Some(fourth_token) = members.next() {
+                    if matches!(
+                        fourth_token.text(),
+                        "test" | "it" | "xtest" | "xit" | "ftest" | "fit"
+                    ) {
+                        return Ok(true);
+                    }
+                }
             }
         }
 
@@ -1940,10 +1942,10 @@ pub fn global_identifier(expr: &AnyJsExpression) -> Option<(JsReferenceIdentifie
         }
         expr = member_expr.object().ok()?.omit_parentheses();
     }
-    if let Some(reference) = expr.as_js_reference_identifier()
-        && matches!(reference.name().ok()?.text(), GLOBAL_THIS | WINDOW)
-    {
-        return Some((reference, name));
+    if let Some(reference) = expr.as_js_reference_identifier() {
+        if matches!(reference.name().ok()?.text(), GLOBAL_THIS | WINDOW) {
+            return Some((reference, name));
+        }
     }
     None
 }
